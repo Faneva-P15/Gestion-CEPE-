@@ -47,7 +47,8 @@ public class MainView extends BorderPane {
     private static final String THEME_SOMBRE = "/styles-dark.css";
 
     // Dossier où sont copiées les photos de profil choisies par les utilisateurs
-    private static final String DOSSIER_AVATARS = "avatars";
+    private static final String DOSSIER_AVATARS =
+            org.example.util.ConnexionBD.DOSSIER_DONNEES.resolve("avatars").toString();
 
     // Palette couleurs (option 1 — style macOS)
     private static final String[] COULEURS_AVATAR = {
@@ -348,6 +349,9 @@ public class MainView extends BorderPane {
         }
         if (photo != null && !photo.isBlank()) {
             File fichier = new File(photo);
+            if (!fichier.isAbsolute()) {
+                fichier = org.example.util.ConnexionBD.DOSSIER_DONNEES.resolve(photo).toFile();
+            }
             if (fichier.exists()) {
                 ImageView vue = new ImageView(new Image(fichier.toURI().toString()));
                 vue.setFitWidth(taille);

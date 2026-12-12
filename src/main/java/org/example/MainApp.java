@@ -13,7 +13,7 @@ import org.example.view.SplashView;
 
 public class MainApp extends Application {
 
-    private static final Duration DUREE_CHARGEMENT = Duration.millis(900);
+    private static final Duration DUREE_CHARGEMENT = Duration.millis(300);
 
     @Override
     public void start(Stage primaryStage) {

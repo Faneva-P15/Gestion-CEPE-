@@ -1,15 +1,12 @@
 # Gestion CEPE 2022-2023
 
-Application de bureau développée en **Java (JavaFX)** avec une base de données **PostgreSQL**, permettant la gestion complète d'une session d'examen CEPE : écoles, élèves, matières, notes, délibération et génération de relevés de notes en PDF.
+Application de bureau développée en **Java (JavaFX)** avec une base de données **SQLite**, permettant la gestion complète d'une session d'examen CEPE : écoles, élèves, matières, notes, délibération et génération de relevés de notes en PDF.
 
 ## Sommaire
 
 - [Fonctionnalités](#fonctionnalités)
 - [Prérequis](#prérequis)
 - [Installation](#installation)
-  - [1. Installer PostgreSQL](#1-installer-postgresql)
-  - [2. Créer la base de données](#2-créer-la-base-de-données)
-  - [3. Ouvrir le projet](#3-ouvrir-le-projet)
 - [Lancer l'application](#lancer-lapplication)
 - [Structure du projet](#structure-du-projet)
 - [Utilisation](#utilisation)
@@ -29,98 +26,19 @@ Application de bureau développée en **Java (JavaFX)** avec une base de donnée
 
 ## Prérequis
 
-- **macOS** (guide adapté à Mac, adaptable pour Windows/Linux)
 - **Java JDK 21** ou version compatible
-- **IntelliJ IDEA** (Community ou Ultimate)
-- **PostgreSQL** (version 14 ou supérieure)
-- **Maven** (intégré à IntelliJ, pas d'installation séparée nécessaire)
+- **IntelliJ IDEA** (ou Maven)
+
+Aucun serveur de base de données à installer : l'application utilise **SQLite**.
 
 ## Installation
 
-### 1. Installer PostgreSQL
+1. Ouvrir le dossier du projet dans IntelliJ IDEA
+2. Attendre le chargement du projet Maven
 
-Deux options sur Mac :
+Au premier lancement, la base `cepe.db` est créée dans le dossier `.gestioncepe` de l'utilisateur.
 
-**Option recommandée : Postgres.app**
-1. Télécharger depuis [https://postgresapp.com](https://postgresapp.com)
-2. Glisser l'application dans le dossier `Applications`
-3. Lancer Postgres.app, cliquer sur **Initialize** si aucun serveur n'existe
-4. Ajouter `psql` au PATH :
-   ```bash
-   sudo mkdir -p /etc/paths.d
-   echo /Applications/Postgres.app/Contents/Versions/latest/bin | sudo tee /etc/paths.d/postgresapp
-   ```
-5. Fermer et rouvrir le Terminal, puis vérifier :
-   ```bash
-   psql --version
-   ```
-
-**Option alternative : installeur officiel**
-Télécharger depuis [https://www.postgresql.org/download/macosx/](https://www.postgresql.org/download/macosx/)
-
-### 2. Créer la base de données
-
-Ouvrir un terminal et se connecter à PostgreSQL :
-
-```bash
-psql -d postgres
-```
-
-Créer la base de données du projet :
-
-```sql
-CREATE DATABASE cepe_db;
-\c cepe_db
-```
-
-Créer les 4 tables :
-
-```sql
-CREATE TABLE ECOLE (
-    numEcole VARCHAR(20) PRIMARY KEY,
-    Design VARCHAR(100) NOT NULL,
-    Adresse VARCHAR(150)
-);
-
-CREATE TABLE ELEVE (
-    numEleve VARCHAR(20) PRIMARY KEY,
-    numEcole VARCHAR(20) NOT NULL,
-    Nom VARCHAR(50) NOT NULL,
-    prenom VARCHAR(50) NOT NULL,
-    FOREIGN KEY (numEcole) REFERENCES ECOLE(numEcole)
-);
-
-CREATE TABLE MATIERE (
-    numMat VARCHAR(20) PRIMARY KEY,
-    designMat VARCHAR(50) NOT NULL,
-    coef INT NOT NULL
-);
-
-CREATE TABLE NOTE (
-    anneeScolaire VARCHAR(9) NOT NULL,
-    numEleve VARCHAR(20) NOT NULL,
-    numMat VARCHAR(20) NOT NULL,
-    note NUMERIC(4,2) NOT NULL,
-    PRIMARY KEY (anneeScolaire, numEleve, numMat),
-    FOREIGN KEY (numEleve) REFERENCES ELEVE(numEleve),
-    FOREIGN KEY (numMat) REFERENCES MATIERE(numMat)
-);
-```
-
-(Optionnel) Insérer des données de test — voir le fichier `data_test.sql` fourni avec le projet, ou en demander le contenu.
-
-### 3. Ouvrir le projet
-
-1. Ouvrir **IntelliJ IDEA**
-2. **File → Open**, sélectionner le dossier `GestionCEPE`
-3. Attendre le chargement automatique du projet Maven (bouton **"Load Maven Project"** si demandé)
-4. Ouvrir le fichier `src/main/java/org/example/util/ConnexionBD.java` et vérifier/adapter les identifiants de connexion :
-
-```java
-private static final String URL = "jdbc:postgresql://localhost:5432/cepe_db";
-private static final String USER = "votre_nom_utilisateur"; // whoami dans le terminal
-private static final String PASSWORD = ""; // vide si pas de mot de passe défini
-```
+Compte par défaut : `admin` / `admin` (à changer après la première connexion).
 
 ## Lancer l'application
 
@@ -168,7 +86,7 @@ GestionCEPE/
 
 ## Utilisation
 
-1. Au lancement, l'application s'ouvre sur l'écran **Écoles**
+1. Au lancement, l'application s'ouvre sur l'écran de **connexion**
 2. Utiliser le **menu latéral** pour naviguer entre les sections (Écoles, Élèves, Matières, Notes, Délibération)
 3. Dans chaque section CRUD :
    - Cliquer sur une ligne du tableau pour charger ses données dans le formulaire
@@ -187,8 +105,8 @@ GestionCEPE/
 |---|---|
 | Java 21 | Langage principal |
 | JavaFX 21 | Interface graphique |
-| PostgreSQL | Base de données relationnelle |
-| JDBC (postgresql driver) | Connexion Java ↔ PostgreSQL |
+| SQLite | Base de données intégrée |
+| JDBC (sqlite-jdbc) | Connexion Java ↔ SQLite |
 | iText 7 | Génération des relevés de notes en PDF |
 | Maven | Gestion du projet et des dépendances |
 

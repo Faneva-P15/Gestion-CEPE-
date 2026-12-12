@@ -93,7 +93,7 @@ public class SplashView extends StackPane {
         // Animation de la barre de progression (0 -> 100% en 3,8 secondes)
         Timeline timeline = new Timeline(
                 new KeyFrame(Duration.ZERO, new KeyValue(barreChargement.progressProperty(), 0)),
-                new KeyFrame(Duration.seconds(3.8), new KeyValue(barreChargement.progressProperty(), 1))
+                new KeyFrame(Duration.seconds(1.0), new KeyValue(barreChargement.progressProperty(), 1))
         );
         timeline.setOnFinished(e -> {
             FadeTransition disparition = new FadeTransition(Duration.millis(500), this);

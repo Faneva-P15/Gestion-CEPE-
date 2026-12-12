@@ -17,9 +17,9 @@ public class EleveDAO {
             stmt.setString(3, eleve.getNom());
             stmt.setString(4, eleve.getPrenom());
             if (eleve.getDateNaissance() != null) {
-                stmt.setDate(5, java.sql.Date.valueOf(eleve.getDateNaissance()));
+                stmt.setString(5, eleve.getDateNaissance().toString());
             } else {
-                stmt.setNull(5, java.sql.Types.DATE);
+                stmt.setNull(5, java.sql.Types.VARCHAR);
             }
             stmt.executeUpdate();
             System.out.println("Élève ajouté avec succès.");
@@ -46,14 +46,14 @@ public class EleveDAO {
         try (Statement stmt = ConnexionBD.getConnection().createStatement();
              ResultSet rs = stmt.executeQuery(sql)) {
             while (rs.next()) {
-                java.sql.Date dn = null;
-                try { dn = rs.getDate("dateNaissance"); } catch (SQLException ignored) {}
+                String dn = null;
+                try { dn = rs.getString("dateNaissance"); } catch (SQLException ignored) {}
                 eleves.add(new Eleve(
                         rs.getString("numEleve"),
                         rs.getString("numEcole"),
                         rs.getString("nom"),
                         rs.getString("prenom"),
-                        dn != null ? dn.toLocalDate() : null
+                        dn != null ? java.time.LocalDate.parse(dn) : null
                 ));
             }
         } catch (SQLException e) {
@@ -68,14 +68,14 @@ public class EleveDAO {
             stmt.setString(1, numEleve);
             ResultSet rs = stmt.executeQuery();
             if (rs.next()) {
-                java.sql.Date dn = null;
-                try { dn = rs.getDate("dateNaissance"); } catch (SQLException ignored) {}
+                String dn = null;
+                try { dn = rs.getString("dateNaissance"); } catch (SQLException ignored) {}
                 return new Eleve(
                         rs.getString("numEleve"),
                         rs.getString("numEcole"),
                         rs.getString("nom"),
                         rs.getString("prenom"),
-                        dn != null ? dn.toLocalDate() : null
+                        dn != null ? java.time.LocalDate.parse(dn) : null
                 );
             }
         } catch (SQLException e) {
@@ -92,14 +92,14 @@ public class EleveDAO {
             stmt.setString(1, numEcole);
             ResultSet rs = stmt.executeQuery();
             while (rs.next()) {
-                java.sql.Date dn = null;
-                try { dn = rs.getDate("dateNaissance"); } catch (SQLException ignored) {}
+                String dn = null;
+                try { dn = rs.getString("dateNaissance"); } catch (SQLException ignored) {}
                 eleves.add(new Eleve(
                         rs.getString("numEleve"),
                         rs.getString("numEcole"),
                         rs.getString("nom"),
                         rs.getString("prenom"),
-                        dn != null ? dn.toLocalDate() : null
+                        dn != null ? java.time.LocalDate.parse(dn) : null
                 ));
             }
         } catch (SQLException e) {
@@ -111,21 +111,21 @@ public class EleveDAO {
     // Recherche par nom OU prénom avec LIKE %...%
     public List<Eleve> rechercherParNomOuPrenom(String motCle) {
         List<Eleve> eleves = new ArrayList<>();
-        String sql = "SELECT * FROM eleve WHERE nom ILIKE ? OR prenom ILIKE ?";
+        String sql = "SELECT * FROM eleve WHERE nom LIKE ? OR prenom LIKE ?";
         try (PreparedStatement stmt = ConnexionBD.getConnection().prepareStatement(sql)) {
             String recherche = "%" + motCle + "%";
             stmt.setString(1, recherche);
             stmt.setString(2, recherche);
             ResultSet rs = stmt.executeQuery();
             while (rs.next()) {
-                java.sql.Date dn = null;
-                try { dn = rs.getDate("dateNaissance"); } catch (SQLException ignored) {}
+                String dn = null;
+                try { dn = rs.getString("dateNaissance"); } catch (SQLException ignored) {}
                 eleves.add(new Eleve(
                         rs.getString("numEleve"),
                         rs.getString("numEcole"),
                         rs.getString("nom"),
                         rs.getString("prenom"),
-                        dn != null ? dn.toLocalDate() : null
+                        dn != null ? java.time.LocalDate.parse(dn) : null
                 ));
             }
         } catch (SQLException e) {
@@ -148,9 +148,9 @@ public class EleveDAO {
                     ins.setString(3, eleve.getNom());
                     ins.setString(4, eleve.getPrenom());
                     if (eleve.getDateNaissance() != null) {
-                        ins.setDate(5, java.sql.Date.valueOf(eleve.getDateNaissance()));
+                        ins.setString(5, eleve.getDateNaissance().toString());
                     } else {
-                        ins.setNull(5, java.sql.Types.DATE);
+                        ins.setNull(5, java.sql.Types.VARCHAR);
                     }
                     ins.executeUpdate();
                 }
@@ -174,9 +174,9 @@ public class EleveDAO {
                     stmt.setString(2, eleve.getNom());
                     stmt.setString(3, eleve.getPrenom());
                     if (eleve.getDateNaissance() != null) {
-                        stmt.setDate(4, java.sql.Date.valueOf(eleve.getDateNaissance()));
+                        stmt.setString(4, eleve.getDateNaissance().toString());
                     } else {
-                        stmt.setNull(4, java.sql.Types.DATE);
+                        stmt.setNull(4, java.sql.Types.VARCHAR);
                     }
                     stmt.setString(5, ancienNumEleve);
                     stmt.executeUpdate();
