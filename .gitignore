@@ -1,0 +1,10 @@
+
+node_modules/
+vendor/
+.env
+.DS_Store
+target/
+.idea/
+/*.jar
+dependency-reduced-pom.xml
+avatars/

@@ -1,0 +1,1127 @@
+/* ===========================================================
+   GESTION CEPE — THEME SOMBRE
+   Meme design que le theme clair : seuls fonds / textes changent
+   =========================================================== */
+
+.root {
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -fx-background-color: transparent;
+
+    /* Mode sombre : mêmes accents, fonds plus sombres */
+    -bg-card: rgba(255,255,255,0.05);
+    -bg-card-solid: #152238;
+    /* Contenu distinct du menu (plus clair que le dégradé sidebar) */
+    -bg-panel: #141C2C;
+    -border-card: rgba(255,255,255,0.08);
+    -text-primary: #E8EEF5;
+    -text-secondary: #A0AEC0;
+    -text-muted: #718096;
+    -accent: #14B8A6;
+    -accent-dark: #0D9488;
+    -accent-soft: rgba(20,184,166,0.16);
+    -danger: #F0776F;
+    -danger-soft: rgba(240,119,111,0.14);
+    -success: #4FC793;
+    -success-soft: rgba(79,199,147,0.14);
+    -row-hover: rgba(20,184,166,0.10);
+    -row-selected: rgba(20,184,166,0.20);
+}
+
+/* ---------- Fond sombre (juste le fond plus sombre) ---------- */
+
+.app-shell {
+    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #0A1220, #060B14);
+}
+
+/* ---------- Panneau de contenu (carte flottante sombre) ---------- */
+
+.content-panel {
+    -fx-background-color: -bg-panel;
+    -fx-background-radius: 18;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.45), 24, 0, 0, 8);
+}
+
+.content-scroll {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+}
+.content-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+/* ---------- Barre du haut (transparente, se fond dans le dégradé) ---------- */
+
+.topbar {
+    -fx-background-color: transparent;
+}
+
+.topbar-title {
+    -fx-font-family: "Georgia", "Palatino Linotype", "Book Antiqua", serif;
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.badge-role {
+    -fx-background-color: rgba(255,255,255,0.12);
+    -fx-text-fill: white;
+    -fx-padding: 6 14 6 14;
+    -fx-background-radius: 20;
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+}
+
+/* ---------- Menu latéral (sidebar) — transparente sur le dégradé ---------- */
+
+.sidebar {
+    -fx-background-color: transparent;
+}
+
+.sidebar-brand {
+    -fx-text-fill: white;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.sidebar-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #DCEBFA;
+    -fx-font-size: 13px;
+    -fx-alignment: CENTER-LEFT;
+    -fx-padding: 10 12 10 12;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+
+.sidebar-button:hover {
+    -fx-background-color: rgba(255,255,255,0.10);
+    -fx-text-fill: white;
+}
+
+.sidebar-button:pressed,
+.sidebar-button:armed {
+    -fx-background-color: -accent;
+    -fx-text-fill: white;
+}
+
+.sidebar-button-active {
+    -fx-background-color: #14B8A6;
+    -fx-text-fill: white;
+    -fx-background-radius: 10;
+}
+
+.sidebar-separator .line {
+    -fx-border-color: rgba(255,255,255,0.12);
+}
+
+.sidebar-icon-badge {
+    -fx-background-color: rgba(255,255,255,0.10);
+    -fx-background-radius: 6;
+    -fx-padding: 4;
+}
+
+.mode-label {
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+}
+
+.switch-track-off {
+    -fx-fill: #3A4658;
+}
+.switch-track-on {
+    -fx-fill: -accent;
+}
+.switch-thumb {
+    -fx-fill: white;
+}
+
+/* ---------- Titres d'écran ---------- */
+
+/* Titre d'écran + petite ligne turquoise (tous les écrans) */
+.screen-title {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -text-primary;
+    -fx-padding: 0 0 6 0;
+    -fx-border-color: transparent transparent -accent transparent;
+    -fx-border-width: 0 0 3 0;
+    -fx-border-insets: 0 0 0 0;
+}
+
+.screen-subtitle {
+    -fx-font-size: 12.5px;
+    -fx-text-fill: -text-secondary;
+}
+
+.section-title {
+    -fx-font-size: 13.5px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -text-primary;
+}
+
+/* ---------- Cartes "verre" ---------- */
+
+.card {
+    -fx-background-color: -bg-card;
+    -fx-background-radius: 14;
+    -fx-border-color: -border-card;
+    -fx-border-width: 1;
+    -fx-border-radius: 14;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.30), 18, 0, 0, 4);
+}
+
+.card-solid {
+    -fx-background-color: -bg-card-solid;
+    -fx-background-radius: 14;
+    -fx-border-color: -border-card;
+    -fx-border-width: 1;
+    -fx-border-radius: 14;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.30), 14, 0, 0, 3);
+}
+
+/* ---------- Cartes statistiques (dashboard) ---------- */
+
+.stat-card {
+    -fx-background-color: -bg-card;
+    -fx-background-radius: 14;
+    -fx-border-color: -border-card;
+    -fx-border-width: 1;
+    -fx-border-radius: 14;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.30), 16, 0, 0, 4);
+}
+
+/* Variantes en dégradé coloré (mêmes teintes qu'en clair, légèrement approfondies) */
+
+.stat-card-blue {
+    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #4A6FA0, #2E4A73);
+    -fx-background-radius: 14;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.40), 14, 0, 0, 5);
+}
+
+.stat-card-green {
+    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #6FA084, #47755C);
+    -fx-background-radius: 14;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.40), 14, 0, 0, 5);
+}
+
+.stat-card-gray {
+    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #7C8894, #565F69);
+    -fx-background-radius: 14;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.40), 14, 0, 0, 5);
+}
+
+.stat-card-gold {
+    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #B3925F, #8C6E44);
+    -fx-background-radius: 14;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.40), 14, 0, 0, 5);
+}
+
+.stat-card-value-light {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.stat-card-label-light {
+    -fx-font-size: 12.5px;
+    -fx-text-fill: rgba(255,255,255,0.88);
+}
+
+.stat-icon-badge {
+    -fx-background-color: -accent-soft;
+    -fx-background-radius: 10;
+    -fx-padding: 8;
+}
+
+.stat-value {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -text-primary;
+}
+
+.stat-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: -text-secondary;
+}
+
+.info-row-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: -text-secondary;
+}
+
+.info-row-value {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -text-primary;
+}
+
+/* ---------- Champs de formulaire ---------- */
+
+.form-label {
+    -fx-font-size: 12.5px;
+    -fx-font-weight: 600;
+    -fx-text-fill: -text-secondary;
+}
+
+.text-field, .password-field, .combo-box, .date-picker {
+    -fx-background-color: rgba(255,255,255,0.05);
+    -fx-border-color: -border-card;
+    -fx-border-width: 1.2;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 8 10 8 10;
+    -fx-font-size: 12.5px;
+    -fx-text-fill: -text-primary;
+    -fx-prompt-text-fill: -text-muted;
+}
+
+.text-field:focused, .password-field:focused, .combo-box:focused, .date-picker:focused {
+    -fx-border-color: -accent;
+    -fx-background-color: rgba(255,255,255,0.09);
+    -fx-effect: dropshadow(gaussian, rgba(76,156,235,0.30), 6, 0, 0, 0);
+}
+
+.combo-box .list-cell {
+    -fx-text-fill: -text-primary;
+    -fx-background-color: transparent;
+}
+
+.combo-box-popup .list-view {
+    -fx-background-color: -bg-card-solid;
+    -fx-background-radius: 8;
+    -fx-border-color: -border-card;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.45), 12, 0, 0, 4);
+}
+
+.combo-box-popup .list-view .list-cell {
+    -fx-background-color: -bg-card-solid;
+    -fx-text-fill: -text-primary;
+    -fx-padding: 8 12 8 12;
+}
+
+.combo-box-popup .list-view .list-cell:hover,
+.combo-box-popup .list-view .list-cell:filled:hover {
+    -fx-background-color: -row-hover;
+    -fx-text-fill: -text-primary;
+}
+
+.combo-box-popup .list-view .list-cell:filled:selected,
+.combo-box-popup .list-view .list-cell:filled:selected:hover {
+    -fx-background-color: -row-selected;
+    -fx-text-fill: -text-primary;
+}
+
+/* ListView (liste élèves Notes, etc.) */
+.list-view,
+.list-view.data-table {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+    -fx-border-color: transparent;
+}
+
+.list-view .viewport,
+.list-view.data-table .viewport {
+    -fx-background-color: transparent;
+}
+
+.list-view .list-cell,
+.list-view.data-table .list-cell {
+    -fx-background-color: rgba(255,255,255,0.03);
+    -fx-text-fill: -text-primary;
+    -fx-padding: 10 12 10 12;
+    -fx-background-radius: 6;
+}
+
+.list-view .list-cell:odd,
+.list-view.data-table .list-cell:odd {
+    -fx-background-color: rgba(255,255,255,0.06);
+}
+
+.list-view .list-cell:filled:hover,
+.list-view.data-table .list-cell:filled:hover {
+    -fx-background-color: -row-hover;
+}
+
+.list-view .list-cell:filled:selected,
+.list-view.data-table .list-cell:filled:selected {
+    -fx-background-color: -row-selected;
+    -fx-text-fill: -text-primary;
+}
+
+.list-view .list-cell:empty,
+.list-view.data-table .list-cell:empty {
+    -fx-background-color: transparent;
+}
+
+.list-view .placeholder .label,
+.list-view.data-table .placeholder .label {
+    -fx-text-fill: -text-muted;
+}
+
+.search-field {
+    -fx-background-color: rgba(255,255,255,0.05);
+    -fx-border-color: -border-card;
+    -fx-border-width: 1.2;
+    -fx-border-radius: 20;
+    -fx-background-radius: 20;
+    -fx-padding: 8 16 8 16;
+    -fx-font-size: 12.5px;
+    -fx-text-fill: -text-primary;
+    -fx-prompt-text-fill: -text-muted;
+}
+
+.search-field:focused {
+    -fx-border-color: -accent;
+    -fx-background-color: rgba(255,255,255,0.09);
+}
+
+/* ---------- Boutons ---------- */
+
+.btn-primary {
+    -fx-background-color: linear-gradient(to bottom, -accent, -accent-dark);
+    -fx-text-fill: white;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: bold;
+    -fx-padding: 9 18 9 18;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(76,156,235,0.35), 8, 0, 0, 2);
+}
+
+.btn-primary:hover {
+    -fx-background-color: -accent-dark;
+}
+
+.btn-secondary {
+    -fx-background-color: rgba(76,156,235,0.14);
+    -fx-text-fill: #CFE3FA;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: 600;
+    -fx-padding: 9 18 9 18;
+    -fx-background-radius: 8;
+    -fx-border-color: rgba(76,156,235,0.30);
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-cursor: hand;
+}
+
+.btn-secondary:hover {
+    -fx-background-color: rgba(76,156,235,0.22);
+}
+
+.btn-danger {
+    -fx-background-color: -danger-soft;
+    -fx-text-fill: -danger;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: 600;
+    -fx-padding: 9 18 9 18;
+    -fx-background-radius: 8;
+    -fx-border-color: rgba(240,119,111,0.30);
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-cursor: hand;
+}
+
+.btn-danger:hover {
+    -fx-background-color: rgba(240,119,111,0.22);
+}
+
+.btn-ghost {
+    -fx-background-color: transparent;
+    -fx-text-fill: -text-secondary;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: 600;
+    -fx-padding: 9 16 9 16;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+
+.btn-ghost:hover {
+    -fx-background-color: rgba(255,255,255,0.08);
+    -fx-text-fill: -text-primary;
+}
+
+/* ---------- Tableaux ---------- */
+
+.data-table {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-table-cell-border-color: -border-card;
+}
+
+.data-table .virtual-flow,
+.data-table .clipped-container,
+.data-table .sheet {
+    -fx-background-color: transparent;
+}
+
+.table-view,
+.table-view .virtual-flow,
+.table-view .clipped-container,
+.table-view .sheet {
+    -fx-background-color: transparent;
+}
+
+.scroll-pane,
+.scroll-pane > .viewport,
+.scroll-pane > .viewport > * {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+}
+
+.data-table .column-header-background {
+    -fx-background-color: rgba(76,156,235,0.12);
+    -fx-background-radius: 10 10 0 0;
+}
+
+.data-table .column-header, .data-table .filler {
+    -fx-background-color: transparent;
+    -fx-size: 40px;
+}
+
+.data-table .column-header .label {
+    -fx-text-fill: -text-primary;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.data-table .table-row-cell {
+    -fx-background-color: -bg-card-solid;
+    -fx-border-color: -border-card;
+    -fx-border-width: 0 0 1 0;
+    -fx-table-cell-border-color: transparent;
+}
+
+.data-table .table-row-cell:odd {
+    -fx-background-color: rgba(255,255,255,0.02);
+}
+
+.data-table .table-row-cell:hover {
+    -fx-background-color: -row-hover;
+}
+
+.data-table .table-row-cell:selected {
+    -fx-background-color: -row-selected;
+}
+
+.data-table .table-row-cell:selected .table-cell {
+    -fx-text-fill: -text-primary;
+}
+
+.data-table .table-cell {
+    -fx-text-fill: -text-primary;
+    -fx-font-size: 12.5px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 9 10 9 10;
+}
+
+.data-table .placeholder .label {
+    -fx-text-fill: -text-muted;
+}
+
+/* ---------- Alertes / dialogs ---------- */
+
+.alert-warning-icon {
+    -fx-text-fill: -danger;
+}
+
+/* ---------- Séparateurs génériques ---------- */
+
+.divider {
+    -fx-background-color: -border-card;
+}
+
+/* ---------- Chart (dashboard) ---------- */
+
+.chart {
+    -fx-background-color: transparent;
+}
+
+.chart-plot-background {
+    -fx-background-color: transparent;
+}
+
+.default-color0.chart-bar {
+    -fx-bar-fill: linear-gradient(to top, #0F766E, #2DD4BF);
+}
+.chart-bar {
+    -fx-background-color: linear-gradient(to top, #0F766E, #2DD4BF);
+    -fx-background-radius: 6 6 0 0;
+    -fx-opacity: 1;
+}
+.moyennes-chart .chart-bar {
+    -fx-background-color: linear-gradient(to top, #14B8A6, #2DD4BF);
+    -fx-bar-fill: linear-gradient(to top, #14B8A6, #2DD4BF);
+}
+
+.axis {
+    -fx-tick-label-fill: -text-secondary;
+}
+
+.axis-label {
+    -fx-text-fill: -text-secondary;
+}
+
+/* ---------- Accordéon (écran Aide) ---------- */
+
+.help-text {
+    -fx-font-size: 12.5px;
+    -fx-fill: -text-primary;
+    -fx-line-spacing: 3;
+}
+
+.help-accordion .titled-pane {
+    -fx-text-fill: -text-primary;
+}
+
+.help-accordion .titled-pane > .title {
+    -fx-background-color: -bg-card-solid;
+    -fx-background-radius: 10;
+    -fx-border-color: -border-card;
+    -fx-border-radius: 10;
+    -fx-padding: 6 10 6 10;
+}
+
+.help-accordion .titled-pane:expanded > .title {
+    -fx-background-radius: 10 10 0 0;
+    -fx-border-radius: 10 10 0 0;
+}
+
+.help-accordion .titled-pane > .title > .text {
+    -fx-fill: -text-primary;
+    -fx-font-weight: 600;
+    -fx-font-size: 13px;
+}
+
+.help-accordion .titled-pane > *.content {
+    -fx-background-color: -bg-card;
+    -fx-border-color: -border-card;
+    -fx-border-width: 0 1 1 1;
+    -fx-background-radius: 0 0 10 10;
+    -fx-border-radius: 0 0 10 10;
+}
+
+.help-accordion .titled-pane > .title > .arrow-button > .arrow {
+    -fx-background-color: -accent;
+}
+
+/* ---------- Profil (bas de la sidebar) ---------- */
+
+.sidebar-profile {
+    -fx-background-color: rgba(255,255,255,0.06);
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+}
+
+.sidebar-profile-name {
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+}
+
+.sidebar-profile-name-edit {
+    -fx-background-color: #1e293b;
+    -fx-text-fill: #f1f5f9;
+    -fx-prompt-text-fill: #94a3b8;
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-border-color: -accent;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 4 8 4 8;
+    -fx-highlight-fill: -accent;
+    -fx-highlight-text-fill: white;
+}
+
+.sidebar-avatar-overlay {
+    -fx-background-color: rgba(0,0,0,0.55);
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
+    -fx-background-radius: 50%;
+}
+
+.avatar-picker-popup {
+    -fx-background-color: -bg-card-solid;
+    -fx-background-radius: 12;
+    -fx-border-color: -border-card;
+    -fx-border-width: 1;
+    -fx-border-radius: 12;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.45), 20, 0, 0, 6);
+}
+
+.avatar-swatch {
+    -fx-stroke-width: 2;
+    -fx-stroke: transparent;
+}
+
+.avatar-swatch:hover {
+    -fx-stroke: -text-secondary;
+}
+
+/* ---------- Validation de formulaire ---------- */
+
+.champ-erreur {
+    -fx-border-color: -danger;
+    -fx-border-width: 1.6;
+    -fx-effect: dropshadow(gaussian, rgba(240,119,111,0.40), 6, 0, 0, 0);
+}
+
+.message-erreur {
+    -fx-text-fill: -danger;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: 600;
+}
+
+.message-succes {
+    -fx-text-fill: -success;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: 600;
+}
+
+.message-modification {
+    -fx-text-fill: #2563eb;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: 600;
+}
+
+.message-suppression {
+    -fx-text-fill: #dc2626;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: 600;
+}
+
+.suggestions-popup {
+    -fx-background-color: -bg-card-solid;
+    -fx-background-radius: 10;
+    -fx-border-color: -border-card;
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.45), 16, 0, 0, 6);
+}
+
+.suggestion-item {
+    -fx-padding: 8 14 8 14;
+    -fx-text-fill: -text-primary;
+    -fx-font-size: 12.5px;
+    -fx-cursor: hand;
+    -fx-background-color: transparent;
+}
+
+.suggestion-item:hover {
+    -fx-background-color: -accent-soft;
+}
+
+/* ---------- Écran Écoles uniquement : cartes teintées fines + boutons dédiés ---------- */
+
+.card-liste-tinte {
+    -fx-background-color: rgba(76,156,235,0.07);
+    -fx-background-radius: 14;
+    -fx-border-color: rgba(76,156,235,0.30);
+    -fx-border-width: 1.2;
+    -fx-border-radius: 14;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.30), 14, 0, 0, 3);
+}
+
+.card-formulaire-tinte {
+    -fx-background-color: rgba(76,156,235,0.07);
+    -fx-background-radius: 14;
+    -fx-border-color: rgba(76,156,235,0.30);
+    -fx-border-width: 1.2;
+    -fx-border-radius: 14;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.30), 14, 0, 0, 3);
+}
+
+.btn-modifier-vert {
+    -fx-background-color: -success;
+    -fx-text-fill: white;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: bold;
+    -fx-padding: 9 18 9 18;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(79,199,147,0.35), 8, 0, 0, 2);
+}
+
+.btn-modifier-vert:hover {
+    -fx-background-color: derive(-success, -12%);
+}
+
+.btn-vider-neutre {
+    -fx-background-color: rgba(169,187,209,0.10);
+    -fx-text-fill: -text-secondary;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: 600;
+    -fx-padding: 9 16 9 16;
+    -fx-background-radius: 8;
+    -fx-border-color: rgba(169,187,209,0.30);
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-cursor: hand;
+}
+
+.btn-vider-neutre:hover {
+    -fx-background-color: rgba(169,187,209,0.18);
+    -fx-text-fill: -text-primary;
+}
+
+/* ---------- Notification flottante de succès (toast) ---------- */
+
+.toast-succes {
+    -fx-background-color: -success;
+    -fx-background-radius: 24;
+    -fx-padding: 10 22 10 22;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.45), 18, 0, 0, 6);
+}
+
+.toast-modification {
+    -fx-background-color: #3b82f6;
+    -fx-background-radius: 24;
+    -fx-padding: 10 22 10 22;
+    -fx-effect: dropshadow(gaussian, rgba(59,130,246,0.40), 18, 0, 0, 6);
+}
+
+.toast-suppression {
+    -fx-background-color: #ef4444;
+    -fx-background-radius: 24;
+    -fx-padding: 10 22 10 22;
+    -fx-effect: dropshadow(gaussian, rgba(239,68,68,0.40), 18, 0, 0, 6);
+}
+
+.toast-erreur {
+    -fx-background-color: #ef4444;
+    -fx-background-radius: 24;
+    -fx-padding: 10 22 10 22;
+    -fx-effect: dropshadow(gaussian, rgba(239,68,68,0.40), 18, 0, 0, 6);
+}
+
+.toast-succes-texte {
+    -fx-text-fill: white;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: 600;
+}
+
+/* ---------- Barre de défilement du tableau École (Option 2 : teinte accent, piste visible) ---------- */
+
+.card-liste-tinte .scroll-bar:vertical,
+.card-liste-tinte .scroll-bar:horizontal {
+    -fx-background-color: transparent;
+    -fx-padding: 2;
+}
+
+.card-liste-tinte .scroll-bar:vertical {
+    -fx-pref-width: 10;
+}
+
+.card-liste-tinte .scroll-bar:horizontal {
+    -fx-pref-height: 10;
+}
+
+.card-liste-tinte .scroll-bar .track {
+    -fx-background-color: rgba(76,156,235,0.16);
+    -fx-background-radius: 6;
+    -fx-border-color: transparent;
+}
+
+.card-liste-tinte .scroll-bar .thumb {
+    -fx-background-color: -accent;
+    -fx-background-radius: 6;
+}
+
+.card-liste-tinte .scroll-bar .thumb:hover,
+.card-liste-tinte .scroll-bar .thumb:pressed {
+    -fx-background-color: -accent-dark;
+}
+
+.card-liste-tinte .scroll-bar .increment-button,
+.card-liste-tinte .scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+    -fx-pref-width: 0;
+    -fx-pref-height: 0;
+}
+
+.card-liste-tinte .scroll-bar .increment-arrow,
+.card-liste-tinte .scroll-bar .decrement-arrow {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+    -fx-shape: " ";
+}
+
+/* ---------- Même style de défilement, réutilisé pour le calendrier Jour/Mois/Année
+   (sans le fond clair ni la bordure de carte de .card-liste-tinte, non désirés
+   dans le popup sombre du calendrier) ---------- */
+
+.liste-defilement-accent .scroll-bar:vertical,
+.liste-defilement-accent .scroll-bar:horizontal {
+    -fx-background-color: transparent;
+    -fx-padding: 2;
+}
+
+.liste-defilement-accent .scroll-bar:vertical {
+    -fx-pref-width: 10;
+}
+
+.liste-defilement-accent .scroll-bar:horizontal {
+    -fx-pref-height: 10;
+}
+
+.liste-defilement-accent .scroll-bar .track {
+    -fx-background-color: rgba(63,142,219,0.14);
+    -fx-background-radius: 6;
+    -fx-border-color: transparent;
+}
+
+.liste-defilement-accent .scroll-bar .thumb {
+    -fx-background-color: -accent;
+    -fx-background-radius: 6;
+}
+
+.liste-defilement-accent .scroll-bar .thumb:hover,
+.liste-defilement-accent .scroll-bar .thumb:pressed {
+    -fx-background-color: -accent-dark;
+}
+
+.liste-defilement-accent .scroll-bar .increment-button,
+.liste-defilement-accent .scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+    -fx-pref-width: 0;
+    -fx-pref-height: 0;
+}
+
+.liste-defilement-accent .scroll-bar .increment-arrow,
+.liste-defilement-accent .scroll-bar .decrement-arrow {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+    -fx-shape: " ";
+}
+
+/* ---------- Bouton icône Aide (barre du haut) ---------- */
+
+.btn-icone-aide {
+    -fx-background-color: transparent;
+    -fx-background-radius: 50%;
+    -fx-padding: 4;
+    -fx-cursor: hand;
+}
+
+.btn-icone-aide:hover {
+    -fx-background-color: rgba(255,255,255,0.12);
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.30), 6, 0, 0, 1);
+}
+
+/* ---------- Cartes de la page Aide (design statique, sans accordéon) ---------- */
+
+.card-aide {
+    -fx-background-color: -bg-card-solid;
+    -fx-background-radius: 14;
+    -fx-border-color: -border-card;
+    -fx-border-width: 1;
+    -fx-border-radius: 14;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.30), 14, 0, 0, 3);
+}
+
+.aide-titre-section {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -text-primary;
+}
+
+.aide-separateur {
+    -fx-background-color: -border-card;
+}
+
+/* ---------- ScrollPane principal (zone de contenu) : transparent, défilement discret ---------- */
+
+.content-scroll,
+.content-scroll > .viewport {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.content-scroll .scroll-bar:vertical,
+.content-scroll .scroll-bar:horizontal {
+    -fx-background-color: transparent;
+    -fx-padding: 2;
+}
+
+.content-scroll .scroll-bar:vertical {
+    -fx-pref-width: 10;
+}
+
+.content-scroll .scroll-bar:horizontal {
+    -fx-pref-height: 10;
+}
+
+.content-scroll .scroll-bar .track {
+    -fx-background-color: transparent;
+}
+
+.content-scroll .scroll-bar .thumb {
+    -fx-background-color: rgba(169,187,209,0.30);
+    -fx-background-radius: 6;
+}
+
+.content-scroll .scroll-bar .thumb:hover,
+.content-scroll .scroll-bar .thumb:pressed {
+    -fx-background-color: -accent;
+}
+
+.content-scroll .scroll-bar .increment-button,
+.content-scroll .scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+    -fx-pref-width: 0;
+    -fx-pref-height: 0;
+}
+
+.content-scroll .scroll-bar .increment-arrow,
+.content-scroll .scroll-bar .decrement-arrow {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+    -fx-shape: " ";
+}
+
+/* ---------- Notes : lignes matières / en-têtes (mode sombre) ---------- */
+
+.note-eleve-nom {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -text-primary;
+}
+
+.note-table-header {
+    -fx-background-color: #1e3a5f;
+    -fx-background-radius: 6 6 0 0;
+}
+
+.note-table-header-label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+}
+
+.note-row {
+    -fx-background-color: rgba(255,255,255,0.04);
+    -fx-background-radius: 4;
+}
+
+.note-row-alt {
+    -fx-background-color: rgba(255,255,255,0.07);
+    -fx-background-radius: 4;
+}
+
+.note-row-erreur {
+    -fx-border-color: #ef4444;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 4;
+    -fx-background-color: rgba(239,68,68,0.10);
+}
+
+.note-matiere-label {
+    -fx-font-size: 13.5px;
+    -fx-font-weight: 600;
+    -fx-text-fill: -text-primary;
+    -fx-opacity: 1;
+}
+
+.note-coef-label {
+    -fx-font-size: 13px;
+    -fx-font-weight: 500;
+    -fx-text-fill: -text-secondary;
+    -fx-opacity: 1;
+}
+
+.note-field-disabled {
+    -fx-background-color: rgba(255,255,255,0.04);
+    -fx-text-fill: -text-muted;
+    -fx-prompt-text-fill: -text-muted;
+    -fx-opacity: 1;
+    -fx-border-color: -border-card;
+}
+
+.note-field-erreur {
+    -fx-border-color: #ef4444;
+    -fx-border-width: 1.5;
+    -fx-background-color: rgba(239,68,68,0.12);
+}
+
+.note-erreur-label {
+    -fx-text-fill: #ef4444;
+    -fx-font-size: 11px;
+    -fx-font-weight: 600;
+    -fx-padding: 0 10 6 10;
+}
+
+.note-vide-label {
+    -fx-text-fill: -text-muted;
+    -fx-padding: 12;
+}
+
+/* ---------- Dashboard (mode sombre) ---------- */
+
+.dash-stat-value {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -text-primary;
+}
+
+.dash-stat-label {
+    -fx-font-size: 13px;
+    -fx-text-fill: -text-secondary;
+    -fx-font-weight: 600;
+}
+
+.dash-muted {
+    -fx-text-fill: -text-muted;
+    -fx-font-size: 13px;
+}
+
+.dash-rank-row {
+    -fx-background-color: rgba(255,255,255,0.06);
+    -fx-background-radius: 8;
+}
+
+.dash-rank-nom {
+    -fx-font-weight: 600;
+    -fx-font-size: 13px;
+    -fx-text-fill: -text-primary;
+}
+
+.dash-rank-id {
+    -fx-font-size: 11px;
+    -fx-text-fill: -text-muted;
+}
+
+.dash-rank-moyenne {
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-text-fill: #7DD3C0;
+}
+
+.dash-action-row {
+    -fx-background-color: rgba(255,255,255,0.06);
+    -fx-background-radius: 8;
+}
+
+.dash-action-titre {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -text-primary;
+}
+
+.dash-action-detail {
+    -fx-font-size: 11.5px;
+    -fx-text-fill: -text-secondary;
+}
+
+.dash-action-temps {
+    -fx-font-size: 11px;
+    -fx-text-fill: -text-muted;
+}
